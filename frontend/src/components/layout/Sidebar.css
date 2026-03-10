@@ -1,0 +1,216 @@
+.sidebar {
+  width: var(--sidebar-width);
+  height: 100vh;
+  background: var(--bg-secondary);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 100;
+  overflow-y: auto;
+}
+
+.sidebar-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.logo-icon {
+  width: 36px;
+  height: 36px;
+  background: linear-gradient(135deg, var(--orange), var(--blue));
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 0 16px var(--orange-glow);
+}
+
+.logo-text {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: 0.1em;
+  line-height: 1;
+}
+
+.logo-sub {
+  display: block;
+  font-size: 9px;
+  font-weight: 600;
+  color: var(--orange);
+  letter-spacing: 0.25em;
+  line-height: 1.2;
+}
+
+.sidebar-nav {
+  flex: 1;
+  padding: 12px 8px;
+  overflow-y: auto;
+}
+
+.nav-section-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--white-muted);
+  padding: 6px 8px 4px;
+  margin-top: 4px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 9px 10px;
+  border-radius: 7px;
+  border: none;
+  background: transparent;
+  color: var(--white-dim);
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.15s;
+  text-align: left;
+  cursor: pointer;
+  margin-bottom: 2px;
+}
+
+.nav-item:hover {
+  background: var(--bg-hover);
+  color: var(--white);
+}
+
+.nav-item.active {
+  background: var(--orange-glow);
+  color: var(--orange);
+  border: 1px solid var(--orange-dim);
+}
+
+.nav-item.active svg { color: var(--orange); }
+
+.nav-count {
+  margin-left: auto;
+  background: var(--bg-active);
+  color: var(--white-dim);
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 10px;
+}
+
+.nav-chevron {
+  transition: transform 0.2s;
+  color: var(--white-muted);
+}
+.nav-chevron.rotated { transform: rotate(90deg); }
+
+.nav-tree-children {
+  margin-left: 8px;
+  border-left: 1px solid var(--border);
+  padding-left: 8px;
+  margin-bottom: 4px;
+  animation: slideIn 0.2s ease;
+}
+
+.nav-board-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 7px 10px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: var(--white-dim);
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: all 0.15s;
+  text-align: left;
+  margin-bottom: 1px;
+}
+
+.nav-board-item:hover { background: var(--bg-hover); color: var(--white); }
+.nav-board-item.active { background: var(--blue-glow); color: var(--blue-bright); }
+
+.board-status-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.board-status-dot.online { background: var(--success); box-shadow: 0 0 6px var(--success); }
+.board-status-dot.offline { background: var(--white-muted); }
+
+.board-name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.board-live {
+  font-size: 8px;
+  color: var(--success);
+  animation: pulse 1.5s infinite;
+}
+
+.nav-empty {
+  padding: 8px 10px;
+  font-size: 12px;
+  color: var(--white-muted);
+  font-style: italic;
+}
+
+.sidebar-footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 12px;
+  border-top: 1px solid var(--border);
+  margin-top: auto;
+}
+
+.sidebar-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+}
+
+.user-avatar {
+  width: 32px; height: 32px;
+  background: linear-gradient(135deg, var(--orange-dim), var(--blue-dim));
+  border: 1px solid var(--border-bright);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--orange-bright);
+  flex-shrink: 0;
+}
+
+.user-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--white);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.user-role {
+  font-size: 10px;
+  color: var(--orange);
+  font-weight: 500;
+}

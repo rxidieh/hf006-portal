@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: hf006-portal-backend
+    env: node
+    region: oregon
+    plan: free
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: MQTT_BROKER
+        value: mqtt://broker.hivemq.com
+      - key: MQTT_CLIENT_ID
+        value: hf006-portal-prod
+      - key: FRONTEND_URL
+        sync: false
+
+  - type: web
+    name: hf006-portal-frontend
+    env: static
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: build
+    envVars:
+      - key: REACT_APP_API_URL
+        sync: false
